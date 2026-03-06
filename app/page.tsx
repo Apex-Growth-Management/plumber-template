@@ -122,8 +122,8 @@ export default function Home() {
       {/* Hero */}
       <section className="relative min-h-screen flex flex-col justify-center px-6 pt-16 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1920&q=80&fit=crop"
-          alt="Professional plumber at work"
+          src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1920&q=80&fit=crop"
+          alt="Clean modern bathroom"
           fill
           className="object-cover object-center"
           priority
