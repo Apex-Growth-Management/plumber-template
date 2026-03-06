@@ -58,8 +58,8 @@ export default function ServicesPage() {
       {/* Hero banner */}
       <section className="relative h-72 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1920&q=80&fit=crop"
-          alt="Professional plumbing tools"
+          src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1920&q=80&fit=crop"
+          alt="Professional plumbing services"
           fill
           className="object-cover"
         />
