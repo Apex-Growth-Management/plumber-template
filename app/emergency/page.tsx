@@ -42,8 +42,8 @@ export default function EmergencyPage() {
       {/* Hero — dramatic */}
       <section className="relative py-36 px-6 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&q=80&fit=crop"
-          alt="Emergency plumbing response"
+          src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1920&q=80&fit=crop"
+          alt="Emergency plumber responding fast"
           fill
           className="object-cover object-center"
         />
