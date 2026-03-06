@@ -284,7 +284,7 @@ export default function Home() {
           <FadeIn>
             <div className="relative rounded-2xl overflow-hidden h-96 shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&fit=crop"
+                src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80&fit=crop"
                 alt="BlueLine plumber on the job"
                 fill
                 className="object-cover"
@@ -317,6 +317,41 @@ export default function Home() {
               </Link>
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* Our Work gallery */}
+      <section className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-14">
+              <p className="text-blue-600 text-sm font-semibold uppercase tracking-widest mb-3">Our Work</p>
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">Clean Results, Every Time</h2>
+              <p className="text-gray-500 text-lg max-w-xl mx-auto">
+                From new bathroom installations to full kitchen plumbing upgrades — we take pride in leaving your home better than we found it.
+              </p>
+            </div>
+          </FadeIn>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { src: "photo-1552321554-5fefe8c9ef14", alt: "Modern white bathroom renovation", span: "md:col-span-2 md:row-span-2" },
+              { src: "photo-1600585154526-990dced4db0d", alt: "Kitchen faucet and sink upgrade", span: "" },
+              { src: "photo-1552242718-c5360894aecd", alt: "Bathroom vanity installation", span: "" },
+              { src: "photo-1507652313519-d4e9174996dd", alt: "Clean bathroom after renovation", span: "" },
+              { src: "photo-1584622650111-993a426fbf0a", alt: "New fixture installation", span: "" },
+            ].map(({ src, alt, span }, i) => (
+              <FadeIn key={src} delay={i * 80} className={span}>
+                <div className={`relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 ${span.includes("row-span-2") ? "h-full min-h-[320px]" : "aspect-square"}`}>
+                  <Image
+                    src={`https://images.unsplash.com/${src}?w=800&q=80&fit=crop`}
+                    alt={alt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 

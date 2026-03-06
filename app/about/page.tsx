@@ -83,8 +83,8 @@ export default function AboutPage() {
           <FadeIn delay={150}>
             <div className="relative rounded-2xl overflow-hidden h-80 shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&fit=crop"
-                alt="Plumber working on pipes"
+                src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80&fit=crop"
+                alt="Clean modern bathroom after BlueLine installation"
                 fill
                 className="object-cover"
               />
@@ -129,6 +129,40 @@ export default function AboutPage() {
               &ldquo;Fix it right. <span className="text-blue-300">Fix it once.</span>&rdquo;
             </p>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* Results gallery */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-12">
+              <p className="text-blue-600 text-sm font-semibold uppercase tracking-widest mb-3">Our Work</p>
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">Real Results for Real Homeowners</h2>
+              <p className="text-gray-500 max-w-lg mx-auto">From full bathroom renovations to kitchen plumbing upgrades — we leave every job looking and working better than we found it.</p>
+            </div>
+          </FadeIn>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {[
+              { src: "photo-1552242718-c5360894aecd", alt: "Modern bathroom vanity installation" },
+              { src: "photo-1600585154526-990dced4db0d", alt: "Kitchen sink and faucet upgrade" },
+              { src: "photo-1507652313519-d4e9174996dd", alt: "Bathroom renovation complete" },
+              { src: "photo-1584622650111-993a426fbf0a", alt: "New bathroom fixture installation" },
+              { src: "photo-1556909114-f6e7ad7d3136", alt: "Professional plumbing work in progress" },
+              { src: "photo-1552321554-5fefe8c9ef14", alt: "Clean modern bathroom result" },
+            ].map(({ src, alt }, i) => (
+              <FadeIn key={src} delay={(i % 3) * 100}>
+                <div className="relative rounded-2xl overflow-hidden aspect-square shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
+                  <Image
+                    src={`https://images.unsplash.com/${src}?w=600&q=80&fit=crop`}
+                    alt={alt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 
