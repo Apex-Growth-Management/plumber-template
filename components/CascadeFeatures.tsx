@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { Shield, Clock, CheckCircle2, Wrench } from "lucide-react";
+import AnimatedSection from "./AnimatedSection";
 
 const features = [
   {
@@ -55,162 +54,57 @@ const features = [
   },
 ];
 
-function FeaturePanel({
-  feature,
-  progress,
-  index,
-  total,
-}: {
-  feature: (typeof features)[0];
-  progress: MotionValue<number>;
-  index: number;
-  total: number;
-}) {
-  const step = 1 / total;
-  const fade = 0.07;
-
-  const isFirst = index === 0;
-  const isLast = index === total - 1;
-
-  const eS = isFirst ? 0 : index * step - fade;
-  const eE = isFirst ? 0.001 : index * step + fade;
-
-  const xS = (index + 1) * step - fade;
-  const xE = (index + 1) * step + fade;
-
-  const opacityInput = isFirst
-    ? isLast ? [0, 1] : [0, xS, xE]
-    : isLast
-    ? [eS, eE, 1]
-    : [eS, eE, xS, xE];
-
-  const opacityOutput = isFirst
-    ? isLast ? [1, 1] : [1, 1, 0]
-    : isLast
-    ? [0, 1, 1]
-    : [0, 1, 1, 0];
-
-  const opacity = useTransform(progress, opacityInput, opacityOutput);
-  const y = useTransform(progress, [eS, eE], [isFirst ? 0 : 28, 0]);
-
-  const { Icon } = feature;
-
-  return (
-    <motion.div
-      style={{ opacity, y }}
-      className="absolute inset-0 flex items-center justify-center px-6"
-    >
-      <div className="w-full max-w-2xl bg-[#0F172A] border border-white/8 rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
-        <div className={`h-1 w-full ${feature.accentBar}`} />
-        <div className="p-8 md:p-10">
-          <div className="flex items-center gap-4 mb-6">
-            <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${feature.iconBg}`}>
-              <Icon className={`w-5 h-5 ${feature.iconColor}`} />
-            </div>
-            <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${feature.tagColor}`}>
-              {feature.tag}
-            </span>
-          </div>
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 font-heading">
-            {feature.title}
-          </h3>
-          <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8">
-            {feature.desc}
-          </p>
-          <div className="flex items-baseline gap-3 border-t border-white/8 pt-6">
-            <span className="text-4xl font-extrabold text-white font-mono tracking-tight">
-              {feature.stat}
-            </span>
-            <span className="text-gray-500 text-sm">{feature.statLabel}</span>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function ProgressPip({
-  progress,
-  index,
-  total,
-}: {
-  progress: MotionValue<number>;
-  index: number;
-  total: number;
-}) {
-  const step = 1 / total;
-  const active = useTransform(
-    progress,
-    [index * step, index * step + 0.01],
-    [0.3, 1]
-  );
-  return (
-    <motion.div
-      style={{ opacity: active }}
-      className="w-1.5 h-1.5 rounded-full bg-white"
-    />
-  );
-}
-
 export default function CascadeFeatures() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-
-  const headerOpacity = useTransform(scrollYProgress, [0, 0.14], [1, 0]);
-  const hintOpacity = useTransform(scrollYProgress, [0, 0.09], [1, 0]);
-
   return (
-    <div ref={ref} className="relative bg-gray-950" style={{ height: "200vh" }}>
-      <div className="sticky top-0 h-screen overflow-clip">
-        <div className="absolute inset-0 grid-overlay opacity-50" />
-
-        <motion.div
-          style={{ opacity: headerOpacity }}
-          className="absolute top-16 left-0 right-0 text-center z-20 pointer-events-none"
-        >
-          <p className="text-[#0EA5E9] text-sm font-semibold uppercase tracking-widest mb-2">
-            Why BlueLine
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white font-heading">
-            Why Homeowners Choose Us
-          </h2>
-        </motion.div>
-
-        <motion.div
-          style={{ opacity: hintOpacity }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/25 text-xs tracking-widest uppercase pointer-events-none"
-        >
-          Scroll to explore
-        </motion.div>
-
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative w-full" style={{ height: "72vh" }}>
-            {features.map((feature, i) => (
-              <FeaturePanel
-                key={feature.title}
-                feature={feature}
-                progress={scrollYProgress}
-                index={i}
-                total={features.length}
-              />
-            ))}
+    <section className="py-24 px-6 bg-gray-950 relative overflow-clip">
+      <div className="absolute inset-0 grid-overlay opacity-50" />
+      <div className="max-w-6xl mx-auto relative z-10">
+        <AnimatedSection>
+          <div className="text-center mb-16">
+            <p className="text-[#0EA5E9] text-sm font-semibold uppercase tracking-widest mb-3">
+              Why BlueLine
+            </p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white font-heading">
+              Why Homeowners Choose Us
+            </h2>
           </div>
-        </div>
-
-        <div className="absolute bottom-8 right-8 z-20 flex flex-col gap-2.5">
-          {features.map((f, i) => (
-            <ProgressPip
-              key={f.title}
-              progress={scrollYProgress}
-              index={i}
-              total={features.length}
-            />
-          ))}
+        </AnimatedSection>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {features.map((feature, i) => {
+            const row = Math.floor(i / 2);
+            const col = i % 2;
+            return (
+              <AnimatedSection key={feature.title} delay={(row + col) * 0.12}>
+                <div className="bg-[#0F172A] border border-white/8 rounded-2xl overflow-hidden shadow-2xl shadow-black/50 h-full">
+                  <div className={`h-1 w-full ${feature.accentBar}`} />
+                  <div className="p-8">
+                    <div className="flex items-center gap-4 mb-5">
+                      <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${feature.iconBg}`}>
+                        <feature.Icon className={`w-5 h-5 ${feature.iconColor}`} />
+                      </div>
+                      <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${feature.tagColor}`}>
+                        {feature.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold text-white mb-3 font-heading">
+                      {feature.title}
+                    </h3>
+                    <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                      {feature.desc}
+                    </p>
+                    <div className="flex items-baseline gap-3 border-t border-white/8 pt-5">
+                      <span className="text-3xl font-extrabold text-white font-mono tracking-tight">
+                        {feature.stat}
+                      </span>
+                      <span className="text-gray-500 text-sm">{feature.statLabel}</span>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedSection>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

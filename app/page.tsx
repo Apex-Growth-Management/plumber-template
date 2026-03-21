@@ -8,7 +8,6 @@ import CascadeFeatures from "@/components/CascadeFeatures";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import HorizontalScroll from "@/components/HorizontalScroll";
 import FaqAccordion from "@/components/FaqAccordion";
-import EmergencyBanner from "@/components/EmergencyBanner";
 
 const services = [
   {
@@ -109,9 +108,6 @@ const faqItems = [
 export default function Home() {
   return (
     <div className="bg-white text-gray-900">
-      {/* Emergency Banner */}
-      <EmergencyBanner />
-
       {/* Hero */}
       <section className="relative min-h-screen flex flex-col justify-center px-6 pt-16 overflow-clip">
         <Image
