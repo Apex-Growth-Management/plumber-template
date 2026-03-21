@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, AlertCircle, Droplets, Wrench, Flame, ShieldCheck } from "lucide-react";
-import FadeIn from "@/components/FadeIn";
+import AnimatedSection from "@/components/AnimatedSection";
+import MagneticButton from "@/components/MagneticButton";
 
 export const metadata: Metadata = {
   title: "24/7 Emergency Plumbing",
   description: "Plumbing emergency? We're available 24/7 — nights, weekends, and holidays. Fast response for burst pipes, sewage backups, and flooding. Call now.",
+  keywords: ["emergency plumber", "24/7 plumber", "burst pipe", "sewage backup", "emergency plumbing service"],
   openGraph: {
     title: "24/7 Emergency Plumbing | BlueLine Plumbing & Drain",
-    description: "Available 24/7 for plumbing emergencies. Burst pipes, sewage backup, flooding — we respond fast with no after-hours upcharge.",
+    description: "Available 24/7 for plumbing emergencies. Burst pipes, sewage backup, flooding — we respond fast.",
   },
 };
 
@@ -38,65 +40,68 @@ const emergencies = [
 
 export default function EmergencyPage() {
   return (
-    <main className="bg-white text-gray-900 pt-24 min-h-screen">
-      {/* Hero — dramatic */}
-      <section className="relative py-36 px-6 overflow-hidden">
+    <div className="bg-white text-gray-900 pt-24 min-h-screen">
+      {/* Hero */}
+      <section className="relative py-36 px-6 overflow-clip">
         <Image
           src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1920&q=80&fit=crop"
           alt="Emergency plumber responding fast"
           fill
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gray-950/88" />
+        <div className="absolute inset-0 bg-[#0F172A]/88" />
+        <div className="absolute inset-0 grid-overlay opacity-20" />
         <div className="relative z-10 max-w-4xl mx-auto text-center text-white">
-          <FadeIn>
+          <AnimatedSection>
             <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/40 text-red-400 text-sm font-semibold px-4 py-2 rounded-full mb-8">
               <AlertCircle className="w-4 h-4" /> Available 24 Hours a Day, 7 Days a Week
             </div>
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight font-heading">
               Plumbing<br />
               <span className="text-red-400">Emergency?</span>
             </h1>
             <p className="text-white/60 text-xl mb-10 max-w-xl mx-auto">
               Don&apos;t wait. Water damage gets worse by the minute. Call us now and we&apos;ll have a licensed plumber at your door fast.
             </p>
-            <a
-              href="tel:5550000000"
-              className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white font-bold px-10 py-5 rounded-full text-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-600/40"
-            >
-              <Phone className="w-7 h-7" /> (555) 000-0000
-            </a>
+            <MagneticButton className="inline-block">
+              <a
+                href="tel:5550000000"
+                className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white font-bold px-10 py-5 rounded-full text-2xl transition-all duration-300 hover:shadow-2xl hover:shadow-red-600/40 cursor-pointer"
+              >
+                <Phone className="w-7 h-7" /> (555) 000-0000
+              </a>
+            </MagneticButton>
             <p className="text-white/30 text-sm mt-6">No after-hours upcharge. Same great service, any hour.</p>
-          </FadeIn>
+          </AnimatedSection>
         </div>
       </section>
 
-      {/* What to do section */}
-      <section className="py-20 px-6 bg-gray-50 border-y border-gray-200">
+      {/* What to do */}
+      <section className="py-20 px-6 bg-[#F8FAFC] border-y border-gray-200">
         <div className="max-w-6xl mx-auto">
-          <FadeIn>
+          <AnimatedSection>
             <div className="text-center mb-14">
-              <p className="text-blue-600 text-sm font-semibold uppercase tracking-widest mb-3">While You Wait</p>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">What to Do in a Plumbing Emergency</h2>
+              <p className="text-[#0369A1] text-sm font-semibold uppercase tracking-widest mb-3">While You Wait</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 font-heading">What to Do in a Plumbing Emergency</h2>
               <p className="text-gray-500 text-lg max-w-xl mx-auto">
                 Taking the right steps immediately can minimize damage until we arrive.
               </p>
             </div>
-          </FadeIn>
+          </AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {emergencies.map(({ Icon, title, steps }, i) => (
-              <FadeIn key={title} delay={(i % 2) * 120}>
-                <div className="bg-white border border-gray-200 rounded-2xl p-8 hover:border-blue-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+              <AnimatedSection key={title} delay={(i % 2) * 0.12}>
+                <div className="bg-white border border-gray-200 rounded-2xl p-8 hover:border-[#0369A1]/30 hover:shadow-lg transition-all duration-300">
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center shrink-0">
                       <Icon className="w-6 h-6 text-red-600" />
                     </div>
-                    <h3 className="text-xl font-bold">{title}</h3>
+                    <h3 className="text-xl font-bold font-heading">{title}</h3>
                   </div>
                   <ol className="space-y-3">
                     {steps.map((step, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-[#0369A1] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <span className="text-gray-600 text-sm leading-relaxed">{step}</span>
@@ -104,7 +109,7 @@ export default function EmergencyPage() {
                     ))}
                   </ol>
                 </div>
-              </FadeIn>
+              </AnimatedSection>
             ))}
           </div>
         </div>
@@ -113,68 +118,53 @@ export default function EmergencyPage() {
       {/* Why trust us */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <div className="bg-blue-600 rounded-3xl p-10 md:p-16 text-white text-center">
-              <ShieldCheck className="w-14 h-14 text-blue-200 mx-auto mb-6" />
-              <h2 className="text-2xl md:text-4xl font-bold mb-4">Why Call BlueLine First?</h2>
-              <p className="text-blue-100/80 text-lg mb-10 max-w-xl mx-auto">
-                We&apos;re locally owned, fully licensed, and have handled thousands of plumbing emergencies. We answer the phone, we show up, and we fix the problem.
-              </p>
-              <div className="grid grid-cols-3 gap-6 mb-10 text-center">
-                {[
-                  { value: "< 1hr", label: "Avg. Response Time" },
-                  { value: "24/7", label: "Always Available" },
-                  { value: "20+", label: "Years Experience" },
-                ].map((s) => (
-                  <div key={s.label}>
-                    <div className="text-3xl font-extrabold text-white mb-1">{s.value}</div>
-                    <div className="text-blue-200/70 text-sm">{s.label}</div>
-                  </div>
-                ))}
+          <AnimatedSection>
+            <div className="bg-[#0369A1] rounded-3xl p-10 md:p-16 text-white text-center relative overflow-clip">
+              <div className="absolute inset-0 grid-overlay opacity-15" />
+              <div className="relative z-10">
+                <ShieldCheck className="w-14 h-14 text-[#0EA5E9]/60 mx-auto mb-6" />
+                <h2 className="text-2xl md:text-4xl font-bold mb-4 font-heading">Why Call BlueLine First?</h2>
+                <p className="text-white/70 text-lg mb-10 max-w-xl mx-auto">
+                  We&apos;re locally owned, fully licensed, and have handled thousands of plumbing emergencies. We answer the phone, we show up, and we fix the problem.
+                </p>
+                <div className="grid grid-cols-3 gap-6 mb-10 text-center">
+                  {[
+                    { value: "< 1hr", label: "Avg. Response Time" },
+                    { value: "24/7", label: "Always Available" },
+                    { value: "20+", label: "Years Experience" },
+                  ].map((s) => (
+                    <div key={s.label}>
+                      <div className="text-3xl font-extrabold text-white mb-1 font-heading">{s.value}</div>
+                      <div className="text-white/50 text-sm">{s.label}</div>
+                    </div>
+                  ))}
+                </div>
+                <MagneticButton className="inline-block">
+                  <a
+                    href="tel:5550000000"
+                    className="inline-flex items-center gap-2 bg-white text-[#0369A1] hover:bg-[#F8FAFC] font-bold px-8 py-4 rounded-full text-lg transition-all duration-300 hover:shadow-xl cursor-pointer"
+                  >
+                    <Phone className="w-5 h-5" /> Call (555) 000-0000
+                  </a>
+                </MagneticButton>
               </div>
-              <a
-                href="tel:5550000000"
-                className="inline-flex items-center gap-2 bg-white text-blue-600 hover:bg-blue-50 font-bold px-8 py-4 rounded-full text-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
-              >
-                <Phone className="w-5 h-5" /> Call (555) 000-0000
-              </a>
             </div>
-          </FadeIn>
+          </AnimatedSection>
         </div>
       </section>
 
       {/* Non-emergency CTA */}
-      <section className="py-10 px-6 text-center bg-gray-50 border-t border-gray-200">
-        <FadeIn>
+      <section className="py-10 px-6 text-center bg-[#F8FAFC] border-t border-gray-200">
+        <AnimatedSection>
           <p className="text-gray-500 mb-4">Not an emergency? Schedule non-urgent service at your convenience.</p>
           <Link
             href="/contact"
-            className="inline-block border border-gray-300 hover:border-blue-400 text-gray-600 hover:text-blue-600 font-medium px-6 py-3 rounded-full transition-all duration-300"
+            className="inline-block border border-gray-300 hover:border-[#0369A1]/40 text-gray-600 hover:text-[#0369A1] font-medium px-6 py-3 rounded-full transition-all duration-300"
           >
             Schedule Service
           </Link>
-        </FadeIn>
+        </AnimatedSection>
       </section>
-
-      <footer className="border-t border-gray-200 py-10 px-6 bg-white pb-24 md:pb-10">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
-          <div>
-            <p className="font-bold text-lg"><span className="text-blue-600">BlueLine</span><span className="text-gray-900"> Plumbing & Drain</span></p>
-            <p className="text-gray-400 text-xs mt-1">© {new Date().getFullYear()} All rights reserved.</p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-gray-400">
-            <a href="tel:5550000000" className="hover:text-gray-600 transition-colors">(555) 000-0000</a>
-            <span className="hidden sm:inline text-gray-200">·</span>
-            <span>Your City, ST 00000</span>
-          </div>
-          <div className="flex gap-6 text-gray-400">
-            <a href="/services" className="hover:text-gray-600 transition-colors">Services</a>
-            <a href="/about" className="hover:text-gray-600 transition-colors">About</a>
-            <a href="/emergency" className="hover:text-gray-600 transition-colors">Emergency</a>
-            <a href="/contact" className="hover:text-gray-600 transition-colors">Contact</a>
-          </div>
-        </div>
-      </footer>
-    </main>
+    </div>
   );
 }
