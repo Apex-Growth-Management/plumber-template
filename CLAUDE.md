@@ -31,7 +31,6 @@
 - `SmoothScroll.tsx` — Lenis smooth scrolling wrapper
 - `PageTransition.tsx` — AnimatePresence page fade/slide
 - `ScrollProgress.tsx` — thin accent progress bar at top
-- `EmergencyBanner.tsx` — pulsing emergency strip above hero
 - `FaqAccordion.tsx` — framer-motion animated FAQ
 - `Footer.tsx` — shared 4-column footer (dark bg)
 - `StickyCTA.tsx` — scroll-triggered dismissible CTA bar
@@ -50,15 +49,15 @@
 
 ## Homepage Sections (in order)
 1. Hero (static bold headline + MagneticButton CTAs)
-3. Trust badges strip (dark navy)
-4. Stats (static bold numbers + AnimatedSection on dark bg with grid-overlay)
-5. Services preview (4 TiltCards, diagonal stagger)
-6. How It Works (AnimatedSection steps)
-7. Why Choose Us (CascadeFeatures — 2x2 card grid with diagonal stagger)
-8. Our Work gallery (HorizontalScroll — 220vh)
-9. Testimonials (AnimatedSection with stagger)
-10. FAQ (FaqAccordion with AnimatePresence)
-11. Emergency CTA (ScrollRevealText + MagneticButton)
+2. Trust badges strip (dark navy)
+3. Stats (static bold numbers + AnimatedSection on dark bg with grid-overlay)
+4. Services preview (4 TiltCards, diagonal stagger)
+5. How It Works (AnimatedSection steps)
+6. Why Choose Us (CascadeFeatures — 2x2 card grid with diagonal stagger)
+7. Our Work gallery (HorizontalScroll — 220vh)
+8. Testimonials (AnimatedSection with stagger)
+9. FAQ (FaqAccordion with AnimatePresence)
+10. Emergency CTA (ScrollRevealText + MagneticButton)
 
 ## Template Info
 - Placeholder phone: (555) 000-0000
@@ -75,7 +74,7 @@
 - **`overflow-x: clip` not `overflow-x: hidden`** — hidden breaks sticky positioning
 - **No hooks inside `.map()`** — use named sub-components for useTransform/useSpring
 - **`useScroll` + overflow ancestors** — test after adding overflow styles
-- **CascadeFeatures** = 200vh, **HorizontalScroll** = 220vh
+- **HorizontalScroll** = 220vh
 - contact/page.tsx is a SERVER component so it can export metadata
 - ContactForm.tsx is the CLIENT component with form state and fetch logic
 - Footer is in layout.tsx — do not add inline footers to pages
