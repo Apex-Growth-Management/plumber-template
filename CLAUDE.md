@@ -25,7 +25,7 @@
 - `AnimatedSection.tsx` — framer-motion fade-up on scroll (replaces old FadeIn)
 - `MagneticButton.tsx` — spring cursor attraction on CTAs
 - `TiltCard.tsx` — 3D tilt + glare on service/value cards
-- `CascadeFeatures.tsx` — sticky scroll crossfade (200vh, 4 panels)
+- `CascadeFeatures.tsx` — 2x2 feature cards grid with diagonal stagger (Why Choose Us)
 - `ScrollRevealText.tsx` — word-by-word opacity on scroll
 - `HorizontalScroll.tsx` — vertical scroll → horizontal strip (220vh)
 - `SmoothScroll.tsx` — Lenis smooth scrolling wrapper
@@ -49,13 +49,12 @@
 - **Style**: Flat design, industrial feel, grid-overlay texture on dark sections
 
 ## Homepage Sections (in order)
-1. EmergencyBanner (pulsing 24/7 strip)
-2. Hero (static bold headline + MagneticButton CTAs)
+1. Hero (static bold headline + MagneticButton CTAs)
 3. Trust badges strip (dark navy)
 4. Stats (static bold numbers + AnimatedSection on dark bg with grid-overlay)
 5. Services preview (4 TiltCards, diagonal stagger)
 6. How It Works (AnimatedSection steps)
-7. Why Choose Us (CascadeFeatures — 200vh sticky scroll, 4 panels)
+7. Why Choose Us (CascadeFeatures — 2x2 card grid with diagonal stagger)
 8. Our Work gallery (HorizontalScroll — 220vh)
 9. Testimonials (AnimatedSection with stagger)
 10. FAQ (FaqAccordion with AnimatePresence)
